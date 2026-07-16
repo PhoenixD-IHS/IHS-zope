@@ -1,8 +1,8 @@
-FROM python:3.13.11-slim AS builder
-ENV ZOPE_VERSION="5.13"
+FROM python:3.14.6-slim AS builder
+ENV ZOPE_VERSION="6.1"
 
-ENV WHEEL_VERSION="0.45.1"
-ENV BUILDOUT_VERSION="5.1.1"
+ENV WHEEL_VERSION="0.47.0"
+ENV BUILDOUT_VERSION="5.2.0"
 
 ENV MYSQLCLIENT_CFLAGS="-I/usr/include/mariadb/"
 ENV MYSQLCLIENT_LDFLAGS="-L/usr/lib/x86_64-linux-gnu -lmariadb"
@@ -66,10 +66,10 @@ COPY zope_files/zope_setup.py /usr/local/share/ihs/
 # copy script that updates the root password on startup to env variable
 COPY zope_files/set_zope_password.py /usr/local/share/ihs/
 
-FROM python:3.13.9-slim
+FROM python:3.14.6-slim
 
 COPY --from=builder /usr/local/share/ihs /usr/local/share/ihs
-COPY --from=builder /usr/local/lib/python3.13/site-packages/ /usr/local/lib/python3.13/site-packages/
+COPY --from=builder /usr/local/lib/python3.14/site-packages/ /usr/local/lib/python3.14/site-packages/
 COPY --from=builder /usr/local/bin/ /usr/local/bin/
 COPY --from=builder /usr/lib/x86_64-linux-gnu/libmariadb.so /usr/lib/x86_64-linux-gnu/libmariadb.so
 COPY --from=builder /usr/lib/x86_64-linux-gnu/libmariadb.so.3 /usr/lib/x86_64-linux-gnu/libmariadb.so.3
