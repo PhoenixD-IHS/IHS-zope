@@ -1,7 +1,12 @@
 FROM python:3.15.2-slim AS builder
+
+# renovate: datasource=pypi depName=Zope versioning=pep440
 ENV ZOPE_VERSION="6.4"
 
+# renovate: datasource=pypi depName=wheel versioning=pep440
 ENV WHEEL_VERSION="0.47.0"
+
+# renovate: datasource=pypi depName=zc.buildout versioning=pep440
 ENV BUILDOUT_VERSION="6.1.0"
 
 ENV MYSQLCLIENT_CFLAGS="-I/usr/include/mariadb/"
