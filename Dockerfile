@@ -1,4 +1,4 @@
-FROM python:3.15.2-slim AS builder
+FROM python:3.15.3-slim AS builder
 
 # renovate: datasource=pypi depName=Zope versioning=pep440
 ENV ZOPE_VERSION="6.4"
@@ -71,7 +71,7 @@ COPY zope_files/zope_setup.py /usr/local/share/ihs/
 # copy script that updates the root password on startup to env variable
 COPY zope_files/set_zope_password.py /usr/local/share/ihs/
 
-FROM python:3.15.2-slim
+FROM python:3.15.3-slim
 
 COPY --from=builder /usr/local/share/ihs /usr/local/share/ihs
 COPY --from=builder /usr/local/lib/python3.15/site-packages/ /usr/local/lib/python3.15/site-packages/
