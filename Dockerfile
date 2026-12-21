@@ -7,7 +7,7 @@ ENV ZOPE_VERSION="6.4"
 ENV WHEEL_VERSION="0.48.0"
 
 # renovate: datasource=pypi depName=zc.buildout versioning=pep440
-ENV BUILDOUT_VERSION="6.1.0"
+ENV BUILDOUT_VERSION="6.1.1"
 
 ENV MYSQLCLIENT_CFLAGS="-I/usr/include/mariadb/"
 ENV MYSQLCLIENT_LDFLAGS="-L/usr/lib/x86_64-linux-gnu -lmariadb"
